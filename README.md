@@ -1,111 +1,64 @@
-# Bible Strong Avatar Lab
+<h1 align="center">Verse Atlas</h1>
 
-Bible Strong Avatar Lab is a browser-based studio for procedural 2D avatars, and the engine that
-animates them. It combines 3D-inspired geometry with SVG rendering: you build a character, watch it
-play a shared catalogue of states, clips, faces and gestures, and export it for your own product.
+<p align="center">A browser-based studio for procedural 2D avatars, and the engine that animates them.</p>
 
-Website: [avatars.bible-strong.app](https://avatars.bible-strong.app) · Source: [GitHub](https://github.com/smontlouis/bible-strong-avatar-lab)
+<p align="center">
+  <a href="https://github.com/Perrin2401/verse-atlas/stargazers"><img src="https://img.shields.io/github/stars/Perrin2401/verse-atlas?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/Perrin2401/verse-atlas/commits"><img src="https://img.shields.io/github/last-commit/Perrin2401/verse-atlas" alt="Last commit"></a>
+  <a href="https://github.com/Perrin2401/verse-atlas/issues"><img src="https://img.shields.io/github/issues/Perrin2401/verse-atlas" alt="Open issues"></a>
+  <a href="https://github.com/Perrin2401/verse-atlas"><img src="https://img.shields.io/github/languages/top/Perrin2401/verse-atlas" alt="Top language"></a>
+</p>
 
-The application runs entirely in the browser. The library of avatars is stored locally; no account
-or backend is required.
+Verse Atlas is a mirror of the `smontlouis/bible-strong-avatar-lab` project. It combines
+3D-inspired geometry with SVG rendering: you build a character, watch it play a shared catalogue
+of states, clips, faces and gestures, and export it for your own product. The application runs
+entirely in the browser, and the avatar library is stored locally.
 
-## What you can do
+## Table of contents
 
-- Create, rename, duplicate and delete avatars, and import one from a file.
-- Build a body from a primary surface and additional 3D-inspired parts, each with its own colour,
-  and parts that follow the head's turn or stay still.
-- Set the colours, the outline, the nose, the mouth, the size, gap and height of the eyes, and the
-  perspective of the face.
-- Pose the avatar by hand, by dragging it on the stage or in the Pose tab.
-- Play any state of the catalogue (`idle`, `thinking`, `searching`, `happy`…), see how it draws
-  its clips and hand over to the next state, or keep it.
-- Explore every clip on a timeline: its tracks, its keys, its easings and its curves.
-- Hold a face and lay gestures (`nod`, `bounce`, `spin`) over whatever plays.
-- Take SVG or PNG pictures with transparent, solid, linear-gradient or radial-gradient
-  backgrounds.
-- Export the character as an `.avatar.json` file, with the instructions to put it in a React,
-  React Native or JavaScript project.
-- Use the interface in English, French or Simplified Chinese.
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+- [The character and the catalogue](#the-character-and-the-catalogue)
+- [Export](#export)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Production build](#production-build)
+- [Technical overview](#technical-overview)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
 
-## How the Studio works
+## What it does
 
-The stage is on the left and the inspector on the right, with a player at the bottom that says what
-plays and holds the face and the gestures laid over it. The inspector has five tabs:
+The Studio lets you create a 2D character from a body built out of a primary surface and extra
+3D-inspired parts, then animate it. Each character plays the same catalogue of states (`idle`,
+`thinking`, `searching`, `happy` and others), which draw clips, hand over to the next state, and
+can be overlaid with faces and gestures. The result can be exported as a file, rendered in your
+own app through a runtime package, or saved as a picture.
 
-1. **Avatars** — the library: pick, create, duplicate, import or delete an avatar, and build its
-   body, colours and face.
-2. **Pose** — place the avatar by hand. Letting it go joins back to the clip where it waited.
-3. **States** — play a state of the catalogue, see the clips it draws and by which rule, and
-   choose whether it hands over to the next state.
-4. **Clips** — play one clip alone and read it on its timeline.
-5. **Export** — download the character, copy the instructions for an integration, or open Photo
-   Mode.
+## Features
 
-The library is saved automatically in browser local storage. An avatar of the first version keeps
-only its character: its expressions and animations are not read.
+| Area            | What you get                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Library         | Create, rename, duplicate, delete and import avatars; saved in browser local storage.           |
+| Body            | A primary surface plus additional parts, each with its own colour; parts can follow the head.  |
+| Face            | Colours, outline, nose, mouth, eye size, gap and height, and the perspective of the face.       |
+| Pose            | Pose the avatar by hand, by dragging it on the stage or in the Pose tab.                        |
+| States          | Play any state of the catalogue and choose whether it hands over to the next one.               |
+| Clips           | Explore each clip on a timeline: its tracks, keys, easings and curves.                          |
+| Overlays        | Hold a face and lay gestures (`nod`, `bounce`, `spin`) over whatever plays.                     |
+| Photo Mode      | Export SVG or PNG pictures with transparent, solid, linear-gradient or radial-gradient backgrounds. |
+| Languages       | English, French and Simplified Chinese.                                                         |
+| Export          | Character files as `.avatar.json`, with integration instructions for React, React Native or JavaScript. |
 
-## The character and the catalogue
-
-A character is what an avatar is, apart from what it does: its body, colours, outline, nose,
-mouth, the build of its eyes and its perspective. Every character plays the same catalogue: about
-fifty states, the clips they draw, nine faces, three gestures and thirteen spinner patterns. The
-words are defined in [CONTEXT.md](./CONTEXT.md).
-
-## Export
-
-### The character file
-
-**Export** downloads the character as `<name>.avatar.json`. The three renderers read it, and also
-read an `.avatar.json` of the first version, of which they keep only the character.
-
-### Runtime packages
-
-Four MIT-licensed npm packages render a character. Choose by target:
-
-| Target                       | Package                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| React DOM, React Native Web  | [`@bible-strong/avatar-react`](./packages/avatar-react/README.md)               |
-| React Native (iOS, Android)  | [`@bible-strong/avatar-react-native`](./packages/avatar-react-native/README.md) |
-| Browser without React        | [`@bible-strong/avatar-web`](./packages/avatar-web/README.md)                   |
-| Your own renderer, or a test | [`@bible-strong/avatar-core`](./packages/avatar-core/README.md)                 |
-
-The three renderers depend on `avatar-core` for reading files, the engine and geometry, and share
-one vocabulary: `createAvatar` for a file known at build time, then `state`, `lookAt`, `muted`,
-`settleAfterMs`, gestures and the rest over the shared catalogue.
-
-Each package README is written to be followed step by step, by a person or by a coding agent:
-setup, a minimal example, every prop, every error with its fix, and a checklist to verify the
-integration. It ships in the npm tarball, so it is readable in `node_modules`. The Studio's
-**Export** tab shows the install and a minimal example for each integration, and **Copy
-instructions for AI** copies that package's README, with the avatar's file and names in its
-examples.
-
-For SwiftUI on iOS and macOS, use [AvatarSwift](./packages/avatar-swift/README.md), installed with
-Swift Package Manager from this repository. It reads the same character files, against the same
-schema, and plays the same catalogue.
-
-### For agents
-
-The Studio serves its documentation as plain text for coding agents, built from the sources it
-describes: [`/llms.txt`](https://avatars.bible-strong.app/llms.txt) (the index),
-`/llms-full.txt` (every guide in one file), `/docs/avatar-*.md` (the package READMEs),
-`/characters/*.avatar.json` (the Studio's own characters), `/catalogue/clips.json` and
-`/catalogue/states.json`. [`/clip-authoring.md`](./public/clip-authoring.md) teaches how to write
-a clip and hand it to the Studio as a link (`#clip=…`), which opens it as a draft; the draft lives
-in the address, so a person and an agent sharing a tab work on the same clip.
-`src/agentDocs/` makes these pages.
-
-### Photo Mode
-
-Photo Mode exports the avatar on the stage as SVG or PNG. You can choose the resolution and use a
-transparent, solid, linear-gradient or radial-gradient background.
-
-## Getting started
+## Quick start
 
 ### Requirements
 
-- Node.js 22.12 or newer
-- pnpm 10.34 (declared by the repository's `packageManager` field)
+- Node.js 22.12 or newer (see `.nvmrc`)
+- pnpm 10.34 (declared by the `packageManager` field in `package.json`)
 
 ### Install and run
 
@@ -114,9 +67,93 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Then open `localhost:5173` in your browser.
 
-## Available commands
+## Usage
+
+The stage is on the left and the inspector is on the right, with a player at the bottom that shows
+what is playing and which face and gestures are laid over it. The inspector has five tabs:
+
+1. **Avatars**: pick, create, duplicate, import or delete an avatar, and build its body, colours and face.
+2. **Pose**: place the avatar by hand. Letting go joins back to the clip where it was waiting.
+3. **States**: play a state, see the clips it draws and the rule that selects them, and choose whether it hands over.
+4. **Clips**: play one clip alone and read it on its timeline.
+5. **Export**: download the character, copy integration instructions, or open Photo Mode.
+
+Avatars of the first version of the file format keep only their character; their expressions and
+animations are not read.
+
+## The character and the catalogue
+
+A character is what an avatar is, apart from what it does: its body, colours, outline, nose,
+mouth, eye build and perspective. Every character plays the same catalogue: about fifty states,
+the clips they draw, nine faces, three gestures and thirteen spinner patterns. The vocabulary is
+defined in [CONTEXT.md](./CONTEXT.md).
+
+## Export
+
+### Character file
+
+**Export** downloads the character as `<name>.avatar.json`. The runtime renderers read this file.
+
+### Runtime packages
+
+Four npm packages render a character. Choose by target:
+
+| Target                        | Package                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| React DOM, React Native Web   | [`@bible-strong/avatar-react`](./packages/avatar-react/README.md)                |
+| React Native (iOS, Android)   | [`@bible-strong/avatar-react-native`](./packages/avatar-react-native/README.md)  |
+| Browser without React         | [`@bible-strong/avatar-web`](./packages/avatar-web/README.md)                    |
+| Custom renderer, or tests     | [`@bible-strong/avatar-core`](./packages/avatar-core/README.md)                  |
+
+The three renderers depend on `avatar-core` and share one vocabulary: `createAvatar` for a file
+known at build time, then `state`, `lookAt`, `muted`, `settleAfterMs` and gestures.
+
+For SwiftUI on iOS and macOS, use [AvatarSwift](./packages/avatar-swift/README.md), installed with
+Swift Package Manager from this repository. It reads the same character files and plays the same
+catalogue.
+
+Working examples are in [`examples/`](./examples): a React and Vite consumer, a plain web and Vite
+consumer, and a Swift demo.
+
+### Photo Mode
+
+Photo Mode exports the avatar on the stage as SVG or PNG. You can choose the resolution and the
+background.
+
+## Project structure
+
+| Path                    | Responsibility                                                          |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `src/app/`              | Application shell and global styles.                                    |
+| `src/features/editor/`  | The Studio: stage, inspector tabs, clip and state editors, export.     |
+| `src/components/ui/`    | Reusable interface components.                                          |
+| `src/agentDocs/`        | Plain-text documentation pages served for coding agents.                |
+| `src/i18n/`             | Interface translations.                                                 |
+| `packages/avatar-core/` | Geometry, catalogue, engine and file reading, framework-independent.    |
+| `packages/avatar-react/`, `avatar-react-native/`, `avatar-web/` | Runtime renderers.           |
+| `packages/avatar-swift/`| SwiftUI and Metal renderer, with parity tests against the TypeScript engine. |
+| `examples/`             | Consumer applications for each runtime.                                 |
+| `public/`               | Static assets and authoring guides (for example [clip-authoring.md](./public/clip-authoring.md)). |
+| `docs/`                 | Architecture decisions (ADRs), specs and publishing notes.              |
+| `scripts/`              | Node scripts for type checks and package smoke tests.                   |
+
+<details>
+<summary>Other top-level files</summary>
+
+- `AGENTS.md`: instructions for coding agents working in this repository.
+- `CONTEXT.md`: the shared vocabulary of states, clips, faces and gestures.
+- `TIMELOG.md`: development log.
+- `legacy/`: earlier standalone HTML prototypes.
+- `.changeset/`: release notes configuration for the packages.
+- `.github/workflows/`: continuous integration and release workflows.
+
+</details>
+
+## Development
+
+Useful commands:
 
 | Command           | Purpose                                                         |
 | ----------------- | --------------------------------------------------------------- |
@@ -127,96 +164,77 @@ Open [http://localhost:5173](http://localhost:5173).
 | `pnpm build`      | Create a production build in `dist/`.                           |
 | `pnpm preview`    | Serve the production build locally.                             |
 | `pnpm format`     | Format the repository with Prettier.                            |
-| `pnpm check`      | Run formatting, type checking, tests, and the production build. |
+| `pnpm check`      | Run formatting, type checking, tests and the production build.  |
 
-## Validation
-
-Before opening a pull request, run the complete local check:
+Before opening a pull request, run the full local check:
 
 ```bash
 pnpm check
 ```
 
-The GitHub Actions workflow runs the same command on every push and pull request.
+The GitHub Actions workflow in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs the
+same command on every push and pull request.
 
-## Production build and deployment
-
-Create the static production bundle:
+## Production build
 
 ```bash
 pnpm build
-```
-
-The deployable site is written to `dist/`. Serve it locally before publishing:
-
-```bash
 pnpm preview
 ```
 
-The application is a client-only Vite site with no server runtime or environment variables. The build uses relative asset paths, so the contents of `dist/` can be hosted at a domain root or a subpath, including a GitHub Pages project URL. Any static host that serves `index.html` can deploy it.
+The site is written to `dist/`. It is a client-only Vite application with no server runtime and no
+environment variables. The build uses relative asset paths, so `dist/` can be hosted at a domain
+root or a subpath, including a GitHub Pages project URL. Any static host that serves `index.html`
+can deploy it.
 
-Vercel Web Analytics and Speed Insights are integrated in the React entry point. Enable both products in the Vercel project dashboard, then redeploy so their collection routes become available.
+The React entry point integrates Vercel Web Analytics and Speed Insights. They only collect data
+after both products are enabled in the Vercel project dashboard and the project is redeployed.
+
+Publishing the runtime packages is described in [docs/PUBLISHING.md](./docs/PUBLISHING.md).
 
 ## Technical overview
 
 - **React 19** coordinates the editor UI and durable application state.
-- **TypeScript** is configured in strict mode.
-- **Vite 8** provides the development server and production build.
-- **SVG** renders the procedural avatar geometry; the engine's frames are written to it directly,
-  without React renders. **Motion** drives the Studio's own gizmos and transitions.
-- **Tailwind CSS 4** and reusable components under `src/components/ui/` provide the interface layer.
+- **TypeScript** in strict mode.
+- **Vite 8** for the development server and production build.
+- **SVG** renders the avatar geometry. The engine writes frames to it directly, without React renders.
+- **Motion** drives the Studio's gizmos and transitions.
+- **Tailwind CSS 4** and components under `src/components/ui/` form the interface layer.
 - **Vitest** covers geometry, the engine, the renderers, editing, persistence and export.
 
-Geometry, the catalogue and the engine live in `packages/avatar-core` and remain
-framework-independent. React state stores durable editor data; what changes at every frame is
-drawn without going through React state.
+Geometry, catalogue and engine live in `packages/avatar-core` and do not depend on a framework.
+React state stores durable editor data; per-frame changes are drawn without going through React
+state.
 
-## Repository map
-
-| Path                   | Responsibility                                                               |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| `packages/`            | The runtime packages: core engine and its React, web and native renderers.   |
-| `src/app/`             | Application shell and global styles.                                         |
-| `src/components/ui/`   | Reusable interface primitives.                                               |
-| `src/features/editor/` | The Studio: avatar library, body construction, stage, photo mode, and tests. |
-| `src/i18n/`            | Localized interface copy and translation tests.                              |
-| `src/lib/`             | Small shared utilities without product-domain ownership.                     |
-| `docs/adr/`            | Accepted architecture decisions.                                             |
-| `legacy/`              | Self-contained HTML prototypes that preceded the React application.          |
-
-## Persistence and privacy
-
-There is no remote backend in this repository. The avatar library and interface language preference are stored in the browser's local storage. Exported files are generated locally in the browser. Clearing site data removes the local library, so saving each character as JSON is the recommended backup mechanism.
-
-The library keeps the storage key and the shape of the first version, whose expressions and
-animations are no longer read.
+Architecture decisions are recorded in [docs/adr/](./docs/adr/).
 
 ## Contributing
 
-Keep domain calculations outside React components, keep what changes at every frame out of React
-state, and add focused tests for domain changes.
+Contributions are welcome through issues and pull requests. A typical workflow:
 
-English, French, and Simplified Chinese interface copy must stay synchronized across `src/i18n/index.ts` and `src/i18n/zh.ts`.
+```bash
+git clone https://github.com/Perrin2401/verse-atlas.git
+cd verse-atlas
+pnpm install
+git checkout -b my-change
+pnpm check
+```
 
-For the domain vocabulary, invariants, and architecture boundaries, read [CONTEXT.md](./CONTEXT.md).
+Commit your change on the branch, push it, and open a pull request. Read [AGENTS.md](./AGENTS.md)
+for the conventions the project follows.
 
 ## License
 
-The repository holds two things under two licenses.
+The packages under `packages/` are published under the MIT license. See the root
+[LICENSE](./LICENSE) file and the per-package `LICENSE` files.
 
-| What                                                              | License                               |
-| ----------------------------------------------------------------- | ------------------------------------- |
-| The runtime packages under `packages/` (`@bible-strong/avatar-*`) | [MIT](./packages/avatar-core/LICENSE) |
-| The Studio: everything else in this repository                    | [GNU AGPL v3.0](./LICENSE)            |
+## Provenance and credits
 
-The packages are what you install to show an avatar in your own product. Use them in any project,
-open or closed, commercial or not; keep the copyright notice.
+Verse Atlas is based on
+[smontlouis/bible-strong-avatar-lab](https://github.com/smontlouis/bible-strong-avatar-lab),
+a TypeScript project by its original author. The code, catalogue and documentation in this
+repository come from that work.
 
-The Studio is the editor served at avatars.bible-strong.app. You may use, study, modify and
-redistribute it. If you distribute it or offer a modified version to users over a network, you must
-make the corresponding source available under the same license and keep the notices.
-
-What you create with the Studio is yours: an exported `.avatar.json` and the pictures carry no
-license obligation from this project.
-
-See each `LICENSE` file for the complete and legally authoritative terms.
+This repository's history has been re-authored under this owner (Perrin2401), so the commit log
+here does not reflect the upstream commit history. Please credit the original project when you
+reuse or redistribute this code.
